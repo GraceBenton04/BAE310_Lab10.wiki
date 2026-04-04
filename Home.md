@@ -56,7 +56,7 @@ what we asked Colab to do needs put into table given to us in the lab instructio
 
 ### Part 2 – What’s trending
 
-<img width="267" height="313" alt="image" src="https://github.com/GraceBenton04/BAE310_Lab10/blob/main/BAE310_Part1_Map.png" /> <br>
+<img width="267" height="313" alt="image" src="https://github.com/GraceBenton04/BAE310_Lab10/blob/main/BAE310_Part2_Trend2.png" /> <br>
 <caption> Figure 1: Trend Plots </caption><br><br><br>
 
 
