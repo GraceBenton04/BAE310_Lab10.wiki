@@ -52,9 +52,13 @@ what we asked Colab to do needs put into table given to us in the lab instructio
 ### Part 1 – Map it
 
 <img width="267" height="313" alt="image" src="https://github.com/GraceBenton04/BAE310_Lab10/blob/main/BAE310_Part1_Map.png" /> <br>
-<caption> Figure 1: Map Location </caption><br><br><br>
+<caption> Figure 1: Map Locations </caption><br><br><br>
 
 ### Part 2 – What’s trending
+
+<img width="267" height="313" alt="image" src="https://github.com/GraceBenton04/BAE310_Lab10/blob/main/BAE310_Part1_Map.png" /> <br>
+<caption> Figure 1: Trend Plots </caption><br><br><br>
+
 
 ### Part 3 – Streamlit
 
