@@ -212,7 +212,7 @@ plot_water_quality_characteristics(results_df, ['Barium'], site_id='USGS Kentuck
 ```
 
 <img width="267" height="313" alt="image" src="https://github.com/GraceBenton04/BAE310_Lab10/blob/main/BAE310_Part2_Trend2.png" /> <br>
-<caption> Figure 1: Trend Plots </caption><br><br><br>
+<caption> Figure 2: Trend Plots </caption><br><br><br>
 
 Our trend plot was not fully correct, but we had to move on to part 3 due to time and did not get to figure out why and fix it. 
 
@@ -354,7 +354,7 @@ else:
 ```
 
 <img width="267" height="526" alt="image" src="https://github.com/GraceBenton04/BAE310_Lab10/blob/main/Screenshot%202026-04-04%20150141.png" /> <br>
-<caption> Figure 1: Trend Plots </caption><br><br><br>
+<caption> Figure 3: App Screen </caption><br><br><br>
 
 ## Discussion
 
