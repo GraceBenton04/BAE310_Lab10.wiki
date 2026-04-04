@@ -34,22 +34,15 @@ The objective of this laboratory exercise was to develop Python-based tools, sup
 
 ## Results
 
-what we asked Colab to do needs put into table given to us in the lab instructions and put into respective part of the results 
-
-1. Initial Setup: "Please set up the environment by importing necessary libraries like io, pandas, and files from google.colab."
-2. Upload and Load Station Data: "Please upload a CSV file and load its content into a DataFrame, then display its head to confirm."
-3. Install Folium: "Please install the folium library."
-4. Plot Station Locations: "Please visualize the monitoring station locations on a map using folium, using the latitude and longitude from the loaded DataFrame."
-5. Import Matplotlib: "Please import matplotlib.pyplot for plotting."
-6. Upload and Load Results Data: "Please upload a second CSV file named narrowresult.csv, load it into a DataFrame called results_df, display its head and info()."
-7. Define Plotting Function: "Please define a Python function plot_water_quality_characteristics that can plot water quality data over time for specified characteristics and optional site IDs."
-8. List Characteristic Names: "Please show me the unique characteristic names available in the results_df DataFrame."
-9. Clean Result Values: "Please clean the ResultMeasureValue column in results_df by converting it to numeric and handling any non-numeric values, then display the updated DataFrame info and head."
-10. Plot Specific Characteristic: "Please plot the 'Barium' characteristic for the 'USGS Kentucky Water Science Center' using the plot_water_quality_characteristics function."
-11. Prepare Data for Interactive Tool: "Please prepare the data for further analysis, including converting date and numeric columns, and creating a list of unique characteristics. (This was followed by an attempt to integrate Streamlit components, which were later commented out due to environment incompatibility)."
-
-
 ### Part 1 – Map it
+
+Prompts asked to AI for part 1:
+| Goal | Model | Prompt |
+|------|------|--------|
+| Set up Python environment | Google Colab AI | Please set up the environment by importing necessary libraries like io, pandas, and files from google.colab. |
+| Upload and verify station dataset | Google Colab AI | Please upload a CSV file and load its content into a DataFrame, then display its head to confirm. |
+| Install mapping library | Google Colab AI | Please install the folium library. |
+| Visualize station locations on a map | Google Colab AI | Please visualize the monitoring station locations on a map using folium, using the latitude and longitude from the loaded DataFrame. |
 
 ***Code Part 1***
 ```
@@ -106,6 +99,18 @@ else:
 ### Part 2 – What’s trending
 
 ***Code Part 2***
+
+Prompts asked to AI for part 2:
+| Goal | Model | Prompt |
+|------|------|--------|
+| Import plotting library | Google Colab AI | Please import matplotlib.pyplot for plotting. |
+| Upload and inspect results dataset | Google Colab AI | Please upload a second CSV file named narrowresult.csv, load it into a DataFrame called results_df, display its head and info(). |
+| Define plotting function | Google Colab AI | Please define a Python function plot_water_quality_characteristics that can plot water quality data over time for specified characteristics and optional site IDs. |
+| Identify available characteristics | Google Colab AI | Please show me the unique characteristic names available in the results_df DataFrame. |
+| Clean dataset values | Google Colab AI | Please clean the ResultMeasureValue column in results_df by converting it to numeric and handling any non-numeric values, then display the updated DataFrame info and head. |
+| Plot selected characteristic | Google Colab AI | Please plot the 'Barium' characteristic for the 'USGS Kentucky Water Science Center' using the plot_water_quality_characteristics function. |
+| Prepare data for further analysis | Google Colab AI | Please prepare the data for further analysis, including converting date and numeric columns, and creating a list of unique characteristics. (This was followed by an attempt to integrate Streamlit components, which were later commented out due to environment incompatibility). |
+
 ```
 
 import matplotlib.pyplot as plt # Import matplotlib for plotting.
@@ -218,7 +223,22 @@ Our trend plot was not fully correct, but we had to move on to part 3 due to tim
 
 ### Part 3 – Streamlit
 
-***Code Part 3***
+Prompts asked to AI for part 3:
+| Goal | Model | Prompt |
+|------|------|--------|
+| Initialize Streamlit app | Streamlit AI / GitHub Copilot | Create a basic Streamlit app structure that includes a title, description, and layout for displaying data visualizations. |
+| Upload CSV files in app | Streamlit AI / GitHub Copilot | Write Streamlit code that allows users to upload two CSV files and store them as pandas DataFrames. |
+| Display uploaded data | Streamlit AI / GitHub Copilot | Display the first few rows of each uploaded DataFrame in the Streamlit app to confirm successful upload. |
+| Create map visualization | Streamlit AI / GitHub Copilot | Use folium or Streamlit mapping tools to display monitoring station locations based on latitude and longitude from the uploaded dataset. |
+| Add parameter selection | Streamlit AI / GitHub Copilot | Add a dropdown menu that allows users to select a water quality characteristic from the dataset. |
+| Filter data by parameter | Streamlit AI / GitHub Copilot | Filter the results DataFrame based on the selected water quality characteristic. |
+| Add date filtering | Streamlit AI / GitHub Copilot | Add a date range selector in Streamlit and filter the dataset based on user-selected start and end dates. |
+| Plot time-series data | Streamlit AI / GitHub Copilot | Create a time-series plot using matplotlib or plotly that shows water quality values over time for selected stations. |
+| Handle multiple stations | Streamlit AI / GitHub Copilot | Modify the plotting function to display multiple station time-series lines on the same graph with a legend. |
+| Improve app layout | Streamlit AI / GitHub Copilot | Organize the Streamlit app layout using columns and sections to separate map and plot outputs. |
+| Deploy app to Streamlit Cloud | Streamlit AI / GitHub Copilot | Provide steps to deploy a Streamlit app using a GitHub repository and Streamlit Community Cloud. |
+
+***Code for part 3***
 ```
 # ============================================================
 # Import required libraries
