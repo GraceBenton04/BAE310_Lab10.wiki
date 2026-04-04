@@ -51,16 +51,310 @@ what we asked Colab to do needs put into table given to us in the lab instructio
 
 ### Part 1 – Map it
 
+***Code Part 1***
+```
+import io  # io has tools for input/output operations.
+import pandas as pd # pandas is used for data manipulation with DataFrames.
+from google.colab import files # files allows us to upload files into Google Colab.
+
+uploaded = files.upload() # This command opens a dialog to upload your file.
+
+# Assuming you upload a single CSV file, we'll read it into a DataFrame.
+# If you upload multiple files, you might need to specify which one to use.
+if uploaded:
+    for filename in uploaded.keys():
+        print(f'Uploaded file: {filename}')
+        dataframe = pd.read_csv(io.BytesIO(uploaded[filename]))
+        break # Assuming only one file is uploaded for now
+
+    print("First 5 rows of the dataframe:")
+    print(dataframe.head()) # Display the first few rows to confirm loading
+
+import folium
+
+# Ensure latitude and longitude columns are numeric and handle any NaNs
+dataframe['LatitudeMeasure'] = pd.to_numeric(dataframe['LatitudeMeasure'], errors='coerce')
+dataframe['LongitudeMeasure'] = pd.to_numeric(dataframe['LongitudeMeasure'], errors='coerce')
+
+# Drop rows where latitude or longitude are NaN after conversion
+df_map = dataframe.dropna(subset=['LatitudeMeasure', 'LongitudeMeasure']).copy()
+
+# Create a map centered around the average latitude and longitude
+# Handle the case where df_map might be empty after dropping NaNs
+if not df_map.empty:
+    center_lat = df_map['LatitudeMeasure'].mean()
+    center_lon = df_map['LongitudeMeasure'].mean()
+    m = folium.Map(location=[center_lat, center_lon], zoom_start=6)
+
+    # Add a marker for each station
+    for idx, row in df_map.iterrows():
+        folium.Marker(
+            location=[row['LatitudeMeasure'], row['LongitudeMeasure']],
+            tooltip=row.get('MonitoringLocationName', 'Station') # Display station name if available
+        ).add_to(m)
+
+    # Display the map
+    display(m)
+else:
+    print("No valid latitude/longitude data found to create the map.")
+
+```
+
 <img width="267" height="313" alt="image" src="https://github.com/GraceBenton04/BAE310_Lab10/blob/main/BAE310_Part1_Map.png" /> <br>
 <caption> Figure 1: Map Locations </caption><br><br><br>
 
 ### Part 2 – What’s trending
 
+***Code Part 2***
+```
+
+import matplotlib.pyplot as plt # Import matplotlib for plotting.
+print("Please upload the 'narrowresult.csv' file.")
+uploaded_results = files.upload()
+
+if uploaded_results:
+    for filename_results in uploaded_results.keys():
+        print(f'Uploaded file: {filename_results}')
+        results_df = pd.read_csv(io.BytesIO(uploaded_results[filename_results]))
+        break # Assuming only one file is uploaded
+
+    print("\nFirst 5 rows of the results dataframe:")
+    display(results_df.head())
+    print("\nInformation about the results dataframe:")
+    results_df.info()
+
+def plot_water_quality_characteristics(dataframe, CharacteristicName, site_id=None):
+    """
+    Plots water quality characteristics over time for different monitoring locations.
+
+    Args:
+        dataframe (pd.DataFrame): The DataFrame containing water quality results.
+                                  Assumes 'ActivityStartDate' is datetime and 'ResultMeasureValue' is numeric.
+        CharacteristicName (list): A list of one or two water quality characteristic names (strings) to plot.
+        site_id (str, optional): A specific OrganizationFormalName to filter by. Defaults to None (plot all sites).
+    """
+    if not isinstance(CharacteristicName, list) or not (1 <= len(CharacteristicName) <= 2):
+        print("Please provide a list of one or two characteristic names.")
+        return
+
+    # Create a copy to avoid modifying the original DataFrame and prevent SettingWithCopyWarning
+    df_plot = dataframe.copy()
+
+    # Filter for the desired characteristics
+    filtered_df = df_plot[df_plot['CharacteristicName'].isin(CharacteristicName)]
+
+    if site_id:
+        filtered_df = filtered_df[filtered_df['OrganizationFormalName'] == site_id]
+
+    if filtered_df.empty:
+        print(f"No data found for characteristics {CharacteristicName} (and site_id {site_id if site_id else 'all sites'}).")
+        return
+
+    num_plots = len(CharacteristicName)
+    fig, axes = plt.subplots(num_plots, 1, figsize=(15, 6 * num_plots), sharex=True)
+
+    if num_plots == 1:
+        axes = [axes] # Make it iterable for consistent loop below
+
+    for i, char in enumerate(CharacteristicName):
+        ax = axes[i]
+        char_df = filtered_df[filtered_df['CharacteristicName'] == char]
+
+        if char_df.empty:
+            ax.set_title(f'No data for {char}')
+            ax.set_ylabel('Value')
+            continue
+
+        sites = char_df['OrganizationFormalName'].unique()
+        cmap = plt.get_cmap('tab20', len(sites)) # Use a colormap for distinct colors
+
+        for j, site in enumerate(sites):
+            # Ensure site_data is sorted chronologically
+            site_data = char_df[char_df['OrganizationFormalName'] == site].sort_values(by='ActivityStartDate')
+            ax.plot(site_data['ActivityStartDate'], site_data['ResultMeasureValue'],
+                    label=site, color=cmap(j))
+
+        ax.set_title(f'{char} over Time' + (f' for Site: {site_id}' if site_id else ''))
+        # Ensure 'ResultMeasure/MeasureUnitCode' is taken from a non-empty series
+        unit_code = char_df["ResultMeasure/MeasureUnitCode"].iloc[0] if not char_df["ResultMeasure/MeasureUnitCode"].empty else "Units Unknown"
+        ax.set_ylabel(f'Measured Value ({unit_code})')
+        ax.grid(True, linestyle='--', alpha=0.7)
+        ax.legend(title='Monitoring Locations', bbox_to_anchor=(1.05, 1), loc='upper left')
+
+    fig.suptitle('Water Quality Characteristics Over Time', y=1.02, fontsize=16)
+    plt.xlabel('Date')
+    plt.tight_layout(rect=[0, 0.03, 0.85, 0.98]) # Adjust layout to prevent legend overlap
+    plt.show()
+
+print("Unique Characteristic Names:")
+print(results_df['CharacteristicName'].unique())
+# Display initial info for 'ResultMeasureValue' column
+print("Before cleaning 'ResultMeasureValue':")
+print(results_df['ResultMeasureValue'].dtype)
+print(f"Number of non-numeric values in 'ResultMeasureValue' (before conversion): {pd.to_numeric(results_df['ResultMeasureValue'], errors='coerce').isna().sum() - results_df['ResultMeasureValue'].isna().sum()}")
+
+# Convert 'ResultMeasureValue' to numeric, coercing errors to NaN
+original_rows = results_df.shape[0]
+results_df['ResultMeasureValue'] = pd.to_numeric(results_df['ResultMeasureValue'], errors='coerce')
+
+# Display info after conversion
+print("\nAfter cleaning 'ResultMeasureValue':")
+results_df_cleaned = results_df.dropna(subset=['ResultMeasureValue'])
+cleaned_rows = results_df_cleaned.shape[0]
+print(f"Number of rows dropped due to NaN in 'ResultMeasureValue': {original_rows - cleaned_rows}")
+results_df.info()
+
+print("\nFirst 5 rows of the DataFrame after cleaning 'ResultMeasureValue':")
+display(results_df.head())
+
+plot_water_quality_characteristics(results_df, ['Barium'], site_id='USGS Kentucky Water Science Center')
+
+```
+
 <img width="267" height="313" alt="image" src="https://github.com/GraceBenton04/BAE310_Lab10/blob/main/BAE310_Part2_Trend2.png" /> <br>
 <caption> Figure 1: Trend Plots </caption><br><br><br>
 
+Our trend plot was not fully correct, but we had to move on to part 3 due to time and did not get to figure out why and fix it. 
 
 ### Part 3 – Streamlit
+
+***Code Part 3***
+```
+# ============================================================
+# Import required libraries
+import numpy as np
+import matplotlib.pyplot as plt
+import plotly.express as px
+from datetime import datetime
+import streamlit as st
+import pandas as pd
+import folium
+from streamlit_folium import st_folium
+    
+# Define file paths
+station_file = 'station.csv'
+result_file = 'narrowresult.csv'
+
+# Load both datasets
+station_df = pd.read_csv(station_file)
+results_df = pd.read_csv(result_file)
+
+    # Convert the date column into datetime format
+results_df['ActivityStartDate'] = pd.to_datetime(
+        results_df['ActivityStartDate']
+    )
+
+    # Convert measurement values into numeric values
+results_df['ResultMeasureValue'] = pd.to_numeric(
+        results_df['ResultMeasureValue'], errors='coerce')
+
+    # Remove rows that do not contain a valid value
+results_df = results_df.dropna(subset=['ResultMeasureValue'])
+
+    # --------------------------------------------------------
+    # Create a dropdown list of available characteristics
+    # --------------------------------------------------------
+characteristic_list = sorted(
+        results_df['CharacteristicName'].dropna().unique()
+    )
+
+selected_characteristic = st.selectbox(
+        'Choose a water quality characteristic:',
+        characteristic_list
+    )
+
+    # --------------------------------------------------------
+    # Filter data to only the selected characteristic
+    # --------------------------------------------------------
+filtered_results = results_df[
+        results_df['CharacteristicName'] == selected_characteristic
+    ]
+
+    # --------------------------------------------------------
+    # Create sliders for the value range
+    # --------------------------------------------------------
+min_value = float(filtered_results['ResultMeasureValue'].min())
+max_value = float(filtered_results['ResultMeasureValue'].max())
+
+selected_range = st.slider(
+        'Select measurement value range:',
+        min_value=min_value,
+        max_value=max_value,
+        value=(min_value, max_value)
+    )
+
+    # --------------------------------------------------------
+    # Create date inputs for the date range
+    # --------------------------------------------------------
+min_date = filtered_results['ActivityStartDate'].min().date()
+max_date = filtered_results['ActivityStartDate'].max().date()
+
+start_date = st.date_input('Start Date', min_date)
+end_date = st.date_input('End Date', max_date)
+
+    # --------------------------------------------------------
+    # Apply all filters to the results
+    # --------------------------------------------------------
+final_results = filtered_results[
+        (filtered_results['ResultMeasureValue'] >= selected_range[0]) &
+        (filtered_results['ResultMeasureValue'] <= selected_range[1]) &
+        (filtered_results['ActivityStartDate'] >= pd.Timestamp(start_date)) &
+        (filtered_results['ActivityStartDate'] <= pd.Timestamp(end_date))
+    ]
+
+    # --------------------------------------------------------
+    # Merge with station data to get locations
+    # --------------------------------------------------------
+merged_data = final_results.merge(station_df, on='MonitoringLocationIdentifier', how='left')
+
+    # --------------------------------------------------------
+    # Display map with stations
+    # --------------------------------------------------------
+if len(merged_data) > 0:
+    # Create a map centered on the average location
+    map_center = [merged_data['LatitudeMeasure'].mean(), merged_data['LongitudeMeasure'].mean()]
+    m = folium.Map(location=map_center, zoom_start=10)
+    
+    # Add markers for each station
+    for idx, row in merged_data.iterrows():
+        folium.Marker(
+            location=[row['LatitudeMeasure'], row['LongitudeMeasure']],
+            popup=f"{row['MonitoringLocationName']}<br>Value: {row['ResultMeasureValue']}"
+        ).add_to(m)
+    
+    # Display the map
+    st_folium(m, width=700, height=500)
+    
+    # --------------------------------------------------------
+    # Display trend plot over time
+    # --------------------------------------------------------
+    st.subheader(f'{selected_characteristic} vs Time')
+    
+    # Create the plot
+    fig, ax = plt.subplots(figsize=(12, 6))
+    
+    # Plot each station's data
+    for station_id in final_results['MonitoringLocationIdentifier'].unique():
+        station_data = final_results[final_results['MonitoringLocationIdentifier'] == station_id].sort_values('ActivityStartDate')
+        station_name = station_data['OrganizationFormalName'].iloc[0] if 'OrganizationFormalName' in station_data.columns else station_id
+        ax.plot(station_data['ActivityStartDate'], station_data['ResultMeasureValue'], marker='o', label=station_name, alpha=0.7)
+    
+    ax.set_xlabel('Date')
+    ax.set_ylabel(f'{selected_characteristic} (Value)')
+    ax.set_title(f'{selected_characteristic} vs Time')
+    ax.legend(bbox_to_anchor=(1.05, 1), loc='upper left')
+    ax.grid(True, alpha=0.3)
+    plt.xticks(rotation=45)
+    plt.tight_layout()
+    
+    st.pyplot(fig)
+else:
+    st.warning('No data found for the selected filters.')
+
+```
+
+<img width="267" height="526" alt="image" src="https://github.com/GraceBenton04/BAE310_Lab10/blob/main/Screenshot%202026-04-04%20150141.png" /> <br>
+<caption> Figure 1: Trend Plots </caption><br><br><br>
 
 ## Discussion
 
