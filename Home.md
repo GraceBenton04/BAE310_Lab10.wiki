@@ -51,7 +51,7 @@ what we asked Colab to do needs put into table given to us in the lab instructio
 
 ### Part 1 – Map it
 
-<img width="267" height="313" alt="image" src="https://github.com/user-attachments/assets/fa44a7c7-d0fd-4c5e-af30-847a43682e98" /> <br>
+<img width="267" height="313" alt="image" src="https://github.com/GraceBenton04/BAE310_Lab10/blob/main/BAE310_Part1_Map.png" /> <br>
 <caption> Figure 1: Map Location </caption><br><br><br>
 
 ### Part 2 – What’s trending
