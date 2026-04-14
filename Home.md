@@ -1,6 +1,6 @@
 # BAE305 Lab 10 Python and AI: Surrender your Data to our future AI Helpers
 
-By: Grace Benton and Dainel Day
+By: Grace Benton and Daniel Day
 
 Submitted March ?, 2026
 
@@ -14,7 +14,7 @@ The objective of this laboratory exercise was to develop Python-based tools, sup
 
 1. Imported station.csv using pandas.
 2. Identified relevant columns (latitude, longitude, station name).
-3. Using Goggle Colab we asked the AI with the system to generate a map plot to visualize station locations.
+3. Using Google Colab we asked the AI with the system to generate a map plot to visualize station locations.
 5. Enhanced visualization using mapping tools
 
 ### Part 2 – What’s trending
@@ -35,6 +35,7 @@ The objective of this laboratory exercise was to develop Python-based tools, sup
 ## Results
 
 ### Part 1 – Map it
+
 
 Prompts asked to AI for part 1:
 | Goal | Model | Prompt |
@@ -95,6 +96,9 @@ else:
 
 <img width="267" height="313" alt="image" src="https://github.com/GraceBenton04/BAE310_Lab10/blob/main/BAE310_Part1_Map.png" /> <br>
 <caption> Figure 1: Map Locations </caption><br><br><br>
+
+The generated folium map successfully displayed monitoring station locations using latitude and longitude data. Each station was represented by a marker, and hovering over markers displayed station names. The visualization confirmed that the dataset was correctly imported and processed.
+
 
 ### Part 2 – What’s trending
 
@@ -219,7 +223,7 @@ plot_water_quality_characteristics(results_df, ['Barium'], site_id='USGS Kentuck
 <img width="267" height="313" alt="image" src="https://github.com/GraceBenton04/BAE310_Lab10/blob/main/BAE310_Part2_Trend2.png" /> <br>
 <caption> Figure 2: Trend Plots </caption><br><br><br>
 
-Our trend plot was not fully correct, but we had to move on to part 3 due to time and did not get to figure out why and fix it. 
+Time-series plots were generated for selected water quality characteristics. Each station appeared as a separate line, allowing comparison across sites. However, inconsistencies were observed in the plotted data, likely due to incomplete filtering, improper grouping, or remaining data quality issues. Due to time constraints, these issues were not fully resolved before proceeding to Part 3.
 
 ### Part 3 – Streamlit
 
@@ -376,10 +380,11 @@ else:
 <img width="267" height="526" alt="image" src="https://github.com/GraceBenton04/BAE310_Lab10/blob/main/Screenshot%202026-04-04%20150141.png" /> <br>
 <caption> Figure 3: App Screen </caption><br><br><br>
 
+The Streamlit application successfully integrated both datasets into a single interface. It allowed users to, select a water quality parameter, filter data by value range and date, view corresponding station locations on a map, and analyze trends through time-series plots. The application dynamically updated based on user input, demonstrating successful implementation of interactive data visualization.
+
 ## Discussion
 
-The results demonstrate the effectiveness of combining Python programming with AI-assisted development to analyze large environmental datasets. The mapping component successfully visualized station locations, providing spatial context for the data. The trend analysis allowed for clear identification of variations in water quality parameters across time and locations. The use of AI significantly improved development efficiency by reducing the time required to write and debug code. However, it was necessary to critically evaluate and modify AI-generated outputs to ensure correctness and alignment with project goals. The Streamlit application integrated all components into a user-friendly interface, enabling dynamic data exploration. This highlights the practical value of combining data analysis with web-based visualization tools in engineering applications.
-
+The results demonstrate the effectiveness of combining Python programming with AI-assisted development to analyze large environmental datasets. The mapping component successfully visualized station locations, providing important spatial context for interpreting the data. The trend analysis allowed for identification of variations in water quality parameters across time and locations, although some inconsistencies remained due to challenges in data cleaning. The use of AI significantly improved development efficiency by reducing the time required to write and debug code; however, it was necessary to critically evaluate and modify AI-generated outputs to ensure correctness and alignment with project goals. In several instances, resolving a single issue required multiple prompts to fully address the root cause of errors. In our case, we were not able to fully resolve data cleaning issues affecting the trend analysis in Part 2, demonstrating that it is sometimes more effective to move forward rather than over-invest time in a single problem. The Streamlit application successfully integrated all components into a user-friendly interface, enabling dynamic data exploration. This highlights the practical value of combining data analysis with interactive visualization tools in engineering applications, particularly for environmental monitoring and decision-making.
 ## Conclusion 
 
 This lab demonstrated the application of Python, pandas, and AI tools in analyzing and visualizing real-world environmental data. The development of mapping and trend analysis functions, along with a deployed Streamlit application, illustrates how engineering workflows can be enhanced through automation and interactive tools. Key takeaways include the importance of data cleaning, the utility of visualization in understanding datasets, and the effectiveness of AI-assisted coding in accelerating development. The final application provides a scalable framework for analyzing similar datasets in future engineering and research contexts.
