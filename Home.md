@@ -12,25 +12,19 @@ The objective of this laboratory exercise was to develop Python-based tools, sup
 
 ### Part 1 – Map it
 
-1. Imported station.csv using pandas.
-2. Identified relevant columns (latitude, longitude, station name).
-3. Using Google Colab we asked the AI with the system to generate a map plot to visualize station locations.
-5. Enhanced visualization using mapping tools
+The station.csv dataset was imported into Python using the pandas library. Relevant columns, including latitude, longitude, and station name, were identified and extracted. Google Colab was used as the development environment, where AI-assisted prompts helped generate code to visualize station locations. The folium library was implemented to create an interactive map displaying all monitoring stations based on geographic coordinates.
 
 ### Part 2 – What’s trending
 
-1. Imported narrowresult.csv
-2. Filtered dataset for selected water quality characteristics
-3. Created time-series plots for each station
-5. Ensured each station was represented by a unique line
-
+The narrowresult.csv dataset was imported and processed using pandas. Data cleaning was performed by converting measurement values to numeric format and removing invalid entries. A plotting function was developed to generate time-series visualizations for selected water quality characteristics. Each monitoring station was plotted as a unique line to allow comparison across locations. The dataset was also structured to allow filtering by characteristic and site.<br>
 ### Part 3 – Streamlit
 
-1. Created a GitHub repository
-2. Developed streamlit_app.py
-3. Integrated both datasets into the app
-4. Using the AI on Streamlit implemented: File upload functionality, Parameter selection, Date and value filtering, Map visualization, Time-series plotting.
-5. Deployed application using Streamlit Community Cloud
+A Streamlit web application was developed and deployed using Streamlit Community Cloud. A GitHub repository was created to host the application files and datasets. The app integrates both datasets and allows user interaction through file uploads, parameter selection, and filtering tools. Features include:<br>
+
+1.Interactive map visualization of monitoring stations<br>
+2.Selection of water quality characteristics<br>
+3.Filtering by date and measurement range<br>
+4.Time-series plotting of selected data<br>
 
 ## Results
 
